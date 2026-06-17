@@ -48,26 +48,24 @@ export function Pad({
   return (
     <button
       type="button"
-      aria-label={`${el.name}, atomic number ${el.number}, ${
-        playable ? "playable tone" : "no spectrum, silent"
-      }`}
+      aria-label={`${el.name}, atomic number ${el.number}, ${playable ? "playable tone" : "no spectrum, silent"
+        }`}
       aria-disabled={!playable}
       title={`${el.name} — ${el.number}`}
       style={{
         gridColumn: col,
         gridRow: row,
-        borderColor: playable ? rgba(color, active ? 1 : 0.55) : "rgba(120,120,140,0.25)",
+        borderColor: playable ? "var(--dark-navy)" : "rgba(245,237,224,0.25)",
         background: playable
-          ? `linear-gradient(160deg, ${rgba(color, active ? 0.55 : 0.16)}, ${rgba(color, active ? 0.3 : 0.05)})`
-          : "rgba(30,30,40,0.35)",
-        boxShadow: active ? `0 0 14px 2px ${rgba(color, 0.6)}` : "none",
-        color: playable ? "#fff" : "rgba(180,180,195,0.5)",
+          ? `linear-gradient(145deg, ${rgba(color, active ? 0.98 : 0.88)} 0%, ${rgba(color, active ? 0.78 : 0.68)} 100%)`
+          : "rgba(237,228,215,0.18)",
+        color: playable ? "var(--dark-navy)" : "rgba(245,237,224,0.45)",
       }}
       className={[
-        "pad-surface relative flex aspect-square min-h-0 flex-col items-stretch justify-between",
-        "rounded-[6px] border px-1 py-0.5 text-left transition-transform duration-75",
-        playable ? "cursor-pointer hover:brightness-110" : "cursor-help",
-        active ? "animate-strike z-10" : "",
+        "pad-surface relative grid aspect-square min-h-0 grid-rows-[0.5rem_1fr_auto] items-stretch",
+        "rounded-[4px] border-2 px-0.5 py-0.5 text-left leading-none transition-all duration-75 sm:px-1",
+        playable ? "retro-pad cursor-pointer" : "cursor-help opacity-60",
+        active ? "active animate-strike z-10" : "",
       ].join(" ")}
       onPointerDown={(e) => {
         e.preventDefault();
@@ -97,16 +95,18 @@ export function Pad({
         onInspect(el);
       }}
     >
-      <div className="flex items-start justify-between leading-none">
-        <span className="text-[8px] font-medium opacity-70">{el.number}</span>
+      <div className="flex min-w-0 items-start justify-between leading-none">
+        <span className="text-[6px] font-bold opacity-80 sm:text-[7px]">{el.number}</span>
         {keyHint && (
-          <span className="rounded bg-black/40 px-[3px] text-[7px] font-bold tracking-wide opacity-80">
+          <span className="rounded bg-[var(--cream)]/85 px-[2px] text-[5px] font-black tracking-wide text-[var(--dark-navy)] sm:text-[6px]">
             {keyHint}
           </span>
         )}
       </div>
-      <div className="text-center text-[15px] font-bold leading-none sm:text-[17px]">{el.symbol}</div>
-      <div className="truncate text-center text-[6.5px] uppercase tracking-wide opacity-65">
+      <div className="flex min-w-0 items-center justify-center overflow-hidden text-center text-[11px] font-black leading-none sm:text-[12px] lg:text-[13px] xl:text-[14px]">
+        {el.symbol}
+      </div>
+      <div className="hidden truncate text-center text-[5px] font-bold uppercase leading-none tracking-normal opacity-75 sm:block xl:text-[5.5px]">
         {el.name}
       </div>
     </button>

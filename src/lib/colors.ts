@@ -1,16 +1,16 @@
 import type { Block, Category } from "./types";
 
 export const CATEGORY_COLORS: Record<Category, string> = {
-  "alkali-metal": "#ff6b6b",
-  "alkaline-earth-metal": "#ffa94d",
-  "transition-metal": "#ffd43b",
-  "post-transition-metal": "#69db7c",
-  metalloid: "#38d9a9",
-  nonmetal: "#4dabf7",
-  halogen: "#3bc9db",
-  "noble-gas": "#b197fc",
-  lanthanide: "#f783ac",
-  actinide: "#e599f7",
+  "alkali-metal": "#e85d5d",
+  "alkaline-earth-metal": "#f59e3d",
+  "transition-metal": "#f4c430",
+  "post-transition-metal": "#5cb85c",
+  metalloid: "#3aa88a",
+  nonmetal: "#4a9fd9",
+  halogen: "#2aa8b8",
+  "noble-gas": "#8f6ee0",
+  lanthanide: "#e06a9e",
+  actinide: "#c56ee0",
   unknown: "#6b7280",
 };
 
@@ -29,10 +29,10 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 };
 
 export const BLOCK_COLORS: Record<Block, string> = {
-  s: "#ff6b6b",
-  p: "#4dabf7",
-  d: "#ffd43b",
-  f: "#f783ac",
+  s: "#e85d5d",
+  p: "#4a9fd9",
+  d: "#f4c430",
+  f: "#e06a9e",
 };
 
 export const BLOCK_LABELS: Record<Block, string> = {

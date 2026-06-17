@@ -74,10 +74,10 @@ function Toggle({
       onClick={onClick}
       aria-pressed={on}
       className={[
-        "rounded-md border px-2.5 py-1 text-[11px] font-semibold transition",
+        "min-h-8 rounded border-2 px-2.5 py-1 text-[10px] font-black tracking-wider transition",
         on
-          ? "border-fuchsia-400/60 bg-fuchsia-500/25 text-fuchsia-100"
-          : "border-white/10 bg-white/5 text-white/55 hover:bg-white/10",
+          ? "border-[var(--orange)] bg-[var(--orange)] text-white"
+          : "border-[var(--navy)] bg-[var(--beige)] text-[var(--text-muted)] hover:bg-[var(--silver)]",
       ].join(" ")}
     >
       {label}
@@ -87,7 +87,7 @@ function Toggle({
 
 export function Controls({ state, update, midiStatus }: Props) {
   return (
-    <div className="grid gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="retro-panel grid gap-4 rounded-xl p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-4">
       <div className="space-y-3">
         <Slider
           label="Master"
@@ -172,7 +172,7 @@ export function Controls({ state, update, midiStatus }: Props) {
         />
       </div>
 
-      <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-4">
+      <div className="flex flex-wrap gap-2 sm:col-span-2 xl:col-span-4">
         <Toggle label={state.hold ? "Hold: on" : "Hold: off"} on={state.hold} onClick={() => update({ hold: !state.hold })} />
         <Toggle label={state.mute ? "Muted" : "Sound on"} on={state.mute} onClick={() => update({ mute: !state.mute })} />
         <Toggle label="Scale snap" on={state.scaleSnap} onClick={() => update({ scaleSnap: !state.scaleSnap })} />

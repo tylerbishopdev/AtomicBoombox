@@ -37,7 +37,7 @@ export function Sequencer(props: SequencerProps) {
   } = props;
 
   return (
-    <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="retro-panel space-y-3 rounded-xl p-3 sm:p-4 lg:p-5">
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
@@ -62,11 +62,11 @@ export function Sequencer(props: SequencerProps) {
             onChange={(e) => onSetSwing(parseFloat(e.target.value))} className="w-24" />
         </label>
 
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 lg:ml-auto lg:w-auto">
           <select
             value=""
             onChange={(e) => e.target.value && onAddElement(parseInt(e.target.value))}
-            className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-white/80"
+            className="retro-panel min-w-40 flex-1 rounded border px-2 py-2 text-[10px] font-bold lg:flex-none lg:py-1"
           >
             <option value="">+ Add element…</option>
             {ELEMENTS.filter((e) => e.hasTone).map((e) => (
@@ -75,9 +75,9 @@ export function Sequencer(props: SequencerProps) {
               </option>
             ))}
           </select>
-          <button type="button" onClick={onClear} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] hover:bg-white/10">Clear</button>
-          <button type="button" onClick={onExport} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] hover:bg-white/10">Export</button>
-          <label className="cursor-pointer rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] hover:bg-white/10">
+          <button type="button" onClick={onClear} className="min-h-8 flex-1 rounded border-2 border-[var(--navy)] bg-[var(--beige)] px-3 py-1 text-[10px] font-bold hover:bg-[var(--silver)] sm:flex-none">Clear</button>
+          <button type="button" onClick={onExport} className="min-h-8 flex-1 rounded border-2 border-[var(--navy)] bg-[var(--beige)] px-3 py-1 text-[10px] font-bold hover:bg-[var(--silver)] sm:flex-none">Export</button>
+          <label className="min-h-8 flex-1 cursor-pointer rounded border-2 border-[var(--navy)] bg-[var(--beige)] px-3 py-1 text-center text-[10px] font-bold hover:bg-[var(--silver)] sm:flex-none">
             Import
             <input type="file" accept="application/json" className="hidden"
               onChange={(e) => e.target.files?.[0] && onImport(e.target.files[0])} />
@@ -99,12 +99,12 @@ export function Sequencer(props: SequencerProps) {
           Add elements (or load a preset) to build a pattern.
         </p>
       ) : (
-        <div className="space-y-1">
+        <div className="scroll-x space-y-1 overflow-x-auto pb-1">
           {kit.map((z, track) => {
             const el = ELEMENT_BY_NUMBER[z];
             const color = CATEGORY_COLORS[el.category];
             return (
-              <div key={`${z}-${track}`} className="flex items-center gap-2">
+              <div key={`${z}-${track}`} className="flex min-w-[560px] items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onRemoveTrack(track)}

@@ -23,9 +23,9 @@ export function PeriodicTable({
   onInspect,
 }: Props) {
   return (
-    <div className="scroll-x w-full overflow-x-auto pb-2">
+    <div className="scroll-x table-board w-full overflow-x-auto rounded-xl p-2 sm:p-3 lg:p-4">
       <div
-        className="mx-auto grid min-w-[640px] gap-[3px] sm:min-w-[820px]"
+        className="mx-auto grid w-full min-w-[680px] gap-1 sm:min-w-[760px] lg:min-w-0"
         style={{
           gridTemplateColumns: `repeat(${GRID_COLUMNS}, minmax(0, 1fr))`,
           gridTemplateRows: "repeat(7, auto) 10px repeat(2, auto)",
@@ -36,7 +36,7 @@ export function PeriodicTable({
           <div
             key={m.label}
             style={{ gridColumn: m.col, gridRow: m.row }}
-            className="flex aspect-square items-center justify-center rounded-[6px] border border-dashed border-white/10 text-[7px] text-white/35"
+            className="flex aspect-square items-center justify-center rounded-[4px] border border-dashed border-[var(--cream)]/35 bg-[var(--cream)]/10 text-[7px] font-black text-[var(--cream)]/75"
           >
             {m.label}
           </div>

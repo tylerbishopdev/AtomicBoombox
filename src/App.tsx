@@ -189,52 +189,55 @@ export default function App() {
 
   const header = useMemo(
     () => (
-      <header className="flex flex-wrap items-center gap-3 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl">🎛️</span>
-          <h1 className="text-xl font-black tracking-tight">
-            Atomic <span className="text-fuchsia-400">Boombox</span>
-          </h1>
+      <header className="flex flex-wrap items-start gap-x-4 gap-y-3 border-b-4 border-[var(--dark-navy)] pb-4 sm:items-center">
+        <div className="flex items-center gap-3">
+          <img
+            src="/atomic.png"
+            alt="Atomic Boombox"
+            className="w-36 max-w-[58vw] drop-shadow-[2px_3px_0_#16202d] sm:w-48 md:w-56"
+          />
+          <div className="hidden sm:block">
+            <div className="text-sm font-black uppercase tracking-[0.28em] text-[var(--dark-navy)]">Periodic Table</div>
+            <div className="text-sm font-black uppercase tracking-[0.28em] text-[var(--dark-navy)]">Sample Pad</div>
+          </div>
         </div>
-        <p className="hidden text-xs text-white/45 sm:block">
-          every pad is an element · tones from its spectrum
-        </p>
 
-        <div className="ml-auto flex items-center gap-2">
-          <div className="flex overflow-hidden rounded-lg border border-white/10">
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:ml-auto sm:w-auto">
+          <div className="flex w-full overflow-hidden rounded-md border-2 border-[var(--dark-navy)] sm:w-auto">
             {(["play", "sequence"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
                 className={[
-                  "px-3 py-1.5 text-xs font-bold capitalize",
-                  mode === m ? "bg-fuchsia-500/30 text-fuchsia-100" : "text-white/55 hover:bg-white/5",
+                  "min-w-0 flex-1 px-3 py-2 text-xs font-black uppercase tracking-wider transition-colors sm:flex-none sm:px-4 sm:py-1",
+                  mode === m
+                    ? "bg-[var(--orange)] text-white"
+                    : "bg-[var(--beige)] text-[var(--text-muted)] hover:bg-[var(--silver)]",
                 ].join(" ")}
               >
                 {m}
               </button>
             ))}
           </div>
+
           <select
             value={audioSource}
             onChange={(e) => setAudioSource(e.target.value as AudioSource)}
             title="Audio source"
-            className="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-xs text-white/75"
+            className="retro-panel min-w-0 flex-1 rounded-md px-2 py-2 text-xs font-bold sm:flex-none sm:py-1.5"
           >
-            <option value="auto">Auto</option>
-            <option value="synth">Synth</option>
-            <option value="files">Files</option>
+            <option value="auto">AUTO</option>
+            <option value="synth">SYNTH</option>
+            <option value="files">FILES</option>
           </select>
+
           <button
             type="button"
             onClick={() => update({ mute: !controls.mute })}
-            className={[
-              "rounded-lg border px-3 py-1.5 text-xs font-bold",
-              controls.mute ? "border-rose-400/50 bg-rose-500/20 text-rose-200" : "border-white/10 bg-white/5 text-white/70",
-            ].join(" ")}
+            className="retro-btn min-w-0 flex-1 rounded-md px-4 py-2 text-xs sm:flex-none sm:py-1.5"
           >
-            {controls.mute ? "Muted" : "Sound"}
+            {controls.mute ? "MUTED" : "SOUND"}
           </button>
         </div>
       </header>
@@ -243,61 +246,61 @@ export default function App() {
   );
 
   return (
-    <div className="mx-auto max-w-[1200px] px-3 py-4 sm:px-5">
+    <div className="mx-auto max-w-[1200px] px-2 py-3 sm:px-4 sm:py-5 lg:px-5">
       {header}
 
-      <main className="mt-4 space-y-4">
-        <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-          <div className="space-y-4">
-            <PeriodicTable
-              active={active}
-              colorMode={controls.colorMode}
-              showKeys={controls.showKeys}
-              onActivate={onActivate}
-              onRelease={onRelease}
-              onInspect={setInspected}
+      <div className="retro-container mt-3 p-2 sm:mt-4 sm:p-4 lg:p-5">
+        <main className="space-y-4 sm:space-y-5">
+          <div className="grid min-w-0 gap-4 2xl:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="min-w-0 space-y-4">
+              <PeriodicTable
+                active={active}
+                colorMode={controls.colorMode}
+                showKeys={controls.showKeys}
+                onActivate={onActivate}
+                onRelease={onRelease}
+                onInspect={setInspected}
+              />
+              <Legend colorMode={controls.colorMode} />
+            </div>
+            <div className="min-w-0 space-y-4">
+              <Visualizer />
+              <ElementDetail el={inspected} onPlay={onActivate} />
+            </div>
+          </div>
+
+          {mode === "play" ? (
+            <Controls state={controls} update={update} midiStatus={midiStatus} />
+          ) : (
+            <Sequencer
+              kit={seq.kit}
+              steps={seq.steps}
+              bpm={seq.bpm}
+              swing={seq.swing}
+              playing={playing}
+              currentStep={currentStep}
+              onTogglePlay={togglePlay}
+              onSetBpm={(bpm) => setSeq((s) => ({ ...s, bpm }))}
+              onSetSwing={(swing) => setSeq((s) => ({ ...s, swing }))}
+              onCycleStep={cycleStep}
+              onAddElement={addElement}
+              onRemoveTrack={removeTrack}
+              onClear={clearPattern}
+              onLoadPreset={loadPreset}
+              onExport={exportPattern}
+              onImport={importPattern}
             />
-            <Legend colorMode={controls.colorMode} />
-          </div>
-          <div className="space-y-4">
-            <Visualizer />
-            <ElementDetail el={inspected} onPlay={onActivate} />
-          </div>
-        </div>
+          )}
 
-        {mode === "play" ? (
-          <Controls state={controls} update={update} midiStatus={midiStatus} />
-        ) : (
-          <Sequencer
-            kit={seq.kit}
-            steps={seq.steps}
-            bpm={seq.bpm}
-            swing={seq.swing}
-            playing={playing}
-            currentStep={currentStep}
-            onTogglePlay={togglePlay}
-            onSetBpm={(bpm) => setSeq((s) => ({ ...s, bpm }))}
-            onSetSwing={(swing) => setSeq((s) => ({ ...s, swing }))}
-            onCycleStep={cycleStep}
-            onAddElement={addElement}
-            onRemoveTrack={removeTrack}
-            onClear={clearPattern}
-            onLoadPreset={loadPreset}
-            onExport={exportPattern}
-            onImport={importPattern}
-          />
-        )}
-
-        <footer className="pb-8 pt-2 text-center text-[11px] text-white/35">
-          Sound mapping inspired by{" "}
-          <a href="https://atomtones.com" target="_blank" rel="noreferrer" className="text-fuchsia-300/70 underline">
-            atomtones.com
-          </a>
-          {" "}— spectral emission lines transposed into the audible range. Tones
-          are synthesised locally; elements 85, 87 and 100–118 have no observed
-          spectrum and stay silent.
-        </footer>
-      </main>
+          <footer className="pt-3 text-center text-[10px] font-bold tracking-widest text-[var(--text-muted)]">
+            SOUND MAPPING INSPIRED BY{" "}
+            <a href="https://atomtones.com" target="_blank" rel="noreferrer" className="underline hover:text-[var(--orange)]">
+              ATOMTONES.COM
+            </a>
+            {" "}— SPECTRAL LINES → AUDIBLE TONES
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }

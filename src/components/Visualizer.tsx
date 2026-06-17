@@ -20,9 +20,9 @@ export function Visualizer() {
       ctx.clearRect(0, 0, w, h);
 
       if (!analyser) {
-        ctx.fillStyle = "rgba(255,255,255,0.25)";
-        ctx.font = "11px ui-monospace, monospace";
-        ctx.fillText("press a pad to wake the synth…", 10, h / 2);
+        ctx.fillStyle = "rgba(245,237,224,0.85)";
+        ctx.font = "bold 11px ui-monospace, monospace";
+        ctx.fillText("PRESS A PAD TO WAKE THE SYNTH…", 10, h / 2);
         return;
       }
 
@@ -55,7 +55,7 @@ export function Visualizer() {
   return (
     <canvas
       ref={canvasRef}
-      className="h-16 w-full rounded-lg border border-white/10 bg-black/30"
+      className="h-16 w-full retro-panel rounded-lg"
       aria-hidden="true"
     />
   );

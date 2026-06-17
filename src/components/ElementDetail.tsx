@@ -10,7 +10,7 @@ interface Props {
 export function ElementDetail({ el, onPlay }: Props) {
   if (!el) {
     return (
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/45">
+      <div className="retro-panel rounded-xl p-3 text-sm text-[var(--cream)]/70 sm:p-4">
         Hover, long-press, or right-click a pad to inspect an element — its
         spectral lines and the audible frequencies they map to.
       </div>
@@ -21,10 +21,10 @@ export function ElementDetail({ el, onPlay }: Props) {
   const hasRealLines = !!el.lines;
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-      <div className="flex items-baseline justify-between">
+    <div className="retro-panel rounded-xl p-3 sm:p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <span className="text-3xl font-bold">{el.symbol}</span>
+          <span className="text-3xl font-black">{el.symbol}</span>
           <span className="ml-2 text-lg text-white/80">{el.name}</span>
         </div>
         <span className="font-mono text-sm text-white/50">#{el.number}</span>
@@ -48,7 +48,7 @@ export function ElementDetail({ el, onPlay }: Props) {
             {hasRealLines ? "measured emission lines" : "spectrum (modelled from its atomic number)"}{" "}
             folded into the audible range and summed as partials.
           </p>
-          <div className="mt-2 overflow-hidden rounded-lg border border-white/10">
+          <div className="scroll-x mt-2 overflow-x-auto rounded-lg border border-white/10">
             <table className="w-full text-[10px]">
               <thead className="bg-white/5 text-white/45">
                 <tr>
@@ -71,7 +71,7 @@ export function ElementDetail({ el, onPlay }: Props) {
           <button
             type="button"
             onClick={() => onPlay(el)}
-            className="mt-3 w-full rounded-lg border border-fuchsia-400/50 bg-fuchsia-500/20 py-1.5 text-sm font-semibold text-fuchsia-100 hover:bg-fuchsia-500/30"
+            className="retro-btn mt-3 w-full rounded py-1.5 text-sm font-black tracking-wider hover:brightness-110"
           >
             ▶ Play {el.symbol}
           </button>
